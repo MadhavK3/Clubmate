@@ -7,6 +7,10 @@ class UserRole(str, Enum):
     ADMIN = "admin"
     LEAD = "lead"
     MEMBER = "member"
+    TREASURER = "treasurer"
+    PRESIDENT = "president"
+    FACULTY = "faculty"
+    ALUMNI = "alumni"
 
 class UserBase(BaseModel):
     email: EmailStr
