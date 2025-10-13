@@ -14,7 +14,8 @@ async def signup(user_data: UserCreate):
             {
                 "name": user_data.name,
                 "role": user_data.role.value,
-                "skills": user_data.skills
+                "skills": user_data.skills,
+                "social_links": user_data.social_links, # <<-- ADDED
             }
         )
         
@@ -26,6 +27,7 @@ async def signup(user_data: UserCreate):
                     name=user_data.name,
                     role=user_data.role,
                     skills=user_data.skills,
+                    social_links=user_data.social_links, # <<-- ADDED
                     created_at=auth_response.user.created_at,
                     updated_at=auth_response.user.updated_at
                 ),
@@ -51,6 +53,7 @@ async def login(credentials: UserLogin):
                     name=response.user.user_metadata.get('name', ''),
                     role=response.user.user_metadata.get('role', 'member'),
                     skills=response.user.user_metadata.get('skills', []),
+                    social_links=response.user.user_metadata.get('social_links', None), # <<-- ADDED
                     created_at=response.user.created_at,
                     updated_at=response.user.updated_at
                 ),

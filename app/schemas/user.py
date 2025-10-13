@@ -17,7 +17,7 @@ class UserBase(BaseModel):
     name: str
     role: UserRole = UserRole.MEMBER
     skills: List[str] = []
-    social_links: Optional[Dict[str, str]] = None
+    social_links: Optional[Dict[str, str]] = None # <<-- ADDED
 
 class UserCreate(UserBase):
     password: str

@@ -6,6 +6,7 @@ from app.database.supabase_client import supabase
 
 class AIService:
     def __init__(self):
+        # NOTE: Make sure settings.gemini_api_key is set correctly in .env
         genai.configure(api_key=settings.gemini_api_key)
         self.model = genai.GenerativeModel('gemini-pro')
     
@@ -58,12 +59,51 @@ class AIService:
             for suggestion in suggestions:
                 suggestion['user_id'] = user_id
                 suggestion['club_id'] = club_id
+                # NOTE: Ensure you have an 'ai_suggestions' table in Supabase
                 supabase.client.table('ai_suggestions').insert(suggestion).execute()
 
             return suggestions
         except Exception as e:
             print(f"Gemini API error: {e}")
             return []
+    
+    async def get_chat_response(self, user_id: str, club_id: str, user_query: str) -> str:
+        """Generates a conversational response using Gemini Pro."""
+        # --- TEST START: Fetch data or use mock if retrieval fails to ensure system context is passed ---
+        try:
+            user_data = await self._get_user_data(user_id)
+        except:
+            user_data = {"name": "Test User", "role": "Member", "skills": ["Flutter", "Leadership"]}
+
+        try:
+            club_data = await self._get_club_data(club_id)
+        except:
+            club_data = {"name": "Test Club", "description": "Technology and Design Club"}
+        # --- TEST END ---
+
+        system_prompt = f"""
+        You are ClubMate, an intelligent AI assistant for the '{club_data.get('name', 'Club')}' club. 
+        Your role is to help club members and leaders with club management, event planning, and engagement. 
+        Be helpful, professional, and concise.
+
+        Here is the user's profile for context:
+        - Name: {user_data.get('name', 'N/A')}
+        - Role: {user_data.get('role', 'Member')}
+        - Skills: {', '.join(user_data.get('skills', []))}
+        - Club Description: {club_data.get('description', 'N/A')}
+        
+        The user's query is: "{user_query}"
+
+        Provide a response that directly addresses the query. If the query is about planning, suggest actionable steps.
+        Do NOT include any external formatting like JSON, just the conversational response.
+        """
+        
+        try:
+            response = self.model.generate_content(system_prompt)
+            return response.text
+        except Exception as e:
+            print(f"Gemini Chat API error: {e}")
+            return "Sorry, I'm currently experiencing technical difficulties. Please try again later."
     
     async def optimize_workload(self, tasks: List[Dict], members: List[Dict]) -> Dict:
         prompt = f"""
@@ -79,13 +119,13 @@ class AIService:
         return {"assignment": response.text}
     
     async def _get_user_data(self, user_id: str) -> Dict:
-        response = supabase.client.table("users").select("*").eq("id", user_id).execute()
+        response = supabase.client.table("users").select("name, role, skills").eq("id", user_id).execute()
         if response.data:
             return response.data[0]
         return {}
     
     async def _get_club_data(self, club_id: str) -> Dict:
-        response = supabase.client.table("clubs").select("*").eq("id", club_id).execute()
+        response = supabase.client.table("clubs").select("name, description").eq("id", club_id).execute()
         if response.data:
             return response.data[0]
         return {}

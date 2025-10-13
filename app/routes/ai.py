@@ -138,6 +138,37 @@ async def get_ai_growth_insights(
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+@router.post("/chat/{club_id}")
+async def clubmate_chat(
+    club_id: str,
+    chat_data: Dict[str, str], # Expects {"message": "user query"}
+    current_user: dict = Depends(get_current_user)
+):
+    """
+    Endpoint for the ClubMate AI Chat Assistant. 
+    Passes the user query to Gemini Pro for a conversational response.
+    """
+    try:
+        user_query = chat_data.get("message")
+        if not user_query:
+            raise HTTPException(status_code=400, detail="Missing message in chat data")
+
+        # Get the conversational response from the AI service
+        ai_response = await ai_service.get_chat_response(
+            user_id=current_user.get("id"), 
+            club_id=club_id, 
+            user_query=user_query
+        )
+        return {"response": ai_response}
+    except Exception as e:
+        # Log the error for debugging
+        print(f"Error processing AI chat request: {e}")
+        # Return a user-friendly error message
+        raise HTTPException(
+            status_code=500, 
+            detail="AI Assistant is currently unavailable. Please check the backend service logs."
+        )
+
 @router.get("/engagement-insights/{club_id}")
 async def get_engagement_analytics(
     club_id: str,
