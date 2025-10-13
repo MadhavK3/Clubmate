@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from app.auth.dependencies import get_current_user, require_roles
 from app.schemas.user import UserResponse, UserCreate
 from app.database.supabase_client import supabase
+from typing import Dict
 
 router = APIRouter()
 
@@ -27,6 +28,20 @@ async def update_skills(
         ).eq("id", current_user.id).execute()
         
         return {"message": "Skills updated successfully", "data": response.data}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.patch("/social-links")
+async def update_social_links(
+    social_links: Dict[str, str],
+    current_user: dict = Depends(get_current_user)
+):
+    try:
+        response = supabase.client.table("users").update(
+            {"social_links": social_links}
+        ).eq("id", current_user.id).execute()
+        
+        return {"message": "Social links updated successfully", "data": response.data}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 

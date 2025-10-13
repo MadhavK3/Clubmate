@@ -11,8 +11,15 @@ class AIService:
     
     async def get_task_recommendations(self, user_id: str, club_id: str) -> List[Dict]:
         # Get user and club data from Supabase
-        user_data = await self._get_user_data(user_id)
-        club_data = await self._get_club_data(club_id)
+        user_response = supabase.client.table("users").select("*").eq("id", user_id).execute()
+        if not user_response.data:
+            return []
+        user_data = user_response.data[0]
+
+        club_response = supabase.client.table("clubs").select("*").eq("id", club_id).execute()
+        if not club_response.data:
+            return []
+        club_data = club_response.data[0]
         
         prompt = f"""
         Based on this user profile and club context, suggest 3-5 relevant tasks:
@@ -45,7 +52,15 @@ class AIService:
                 json_str = json_str.split('```')[1].split('```')[0]
                 
             result = json.loads(json_str)
-            return result.get('tasks', [])
+            
+            # Store suggestions in the database
+            suggestions = result.get('tasks', [])
+            for suggestion in suggestions:
+                suggestion['user_id'] = user_id
+                suggestion['club_id'] = club_id
+                supabase.client.table('ai_suggestions').insert(suggestion).execute()
+
+            return suggestions
         except Exception as e:
             print(f"Gemini API error: {e}")
             return []
@@ -64,14 +79,12 @@ class AIService:
         return {"assignment": response.text}
     
     async def _get_user_data(self, user_id: str) -> Dict:
-        # TODO: Replace mock data with actual Supabase call
         response = supabase.client.table("users").select("*").eq("id", user_id).execute()
         if response.data:
             return response.data[0]
         return {}
     
     async def _get_club_data(self, club_id: str) -> Dict:
-        # TODO: Replace mock data with actual Supabase call
         response = supabase.client.table("clubs").select("*").eq("id", club_id).execute()
         if response.data:
             return response.data[0]

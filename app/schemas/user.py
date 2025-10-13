@@ -1,5 +1,5 @@
 from pydantic import BaseModel, EmailStr
-from typing import List, Optional
+from typing import List, Optional, Dict
 from datetime import datetime
 from enum import Enum
 
@@ -17,6 +17,7 @@ class UserBase(BaseModel):
     name: str
     role: UserRole = UserRole.MEMBER
     skills: List[str] = []
+    social_links: Optional[Dict[str, str]] = None
 
 class UserCreate(UserBase):
     password: str
