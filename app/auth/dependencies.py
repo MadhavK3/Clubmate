@@ -8,8 +8,8 @@ async def get_current_user(
     credentials: HTTPAuthorizationCredentials = Depends(security)
 ):
     try:
-        user = supabase.get_user(credentials.credentials)
-        if not user or not user.user:
+        user = await supabase.get_user(credentials.credentials)
+        if not user.user:
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,
                 detail="Invalid authentication credentials"
