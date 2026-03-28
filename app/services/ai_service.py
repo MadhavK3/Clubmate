@@ -15,8 +15,38 @@ class AIService:
 
     def __init__(self):
         genai.configure(api_key=settings.gemini_api_key)
-        # Using gemini-1.5-flash as 2.0-flash is hitting quota limits
-        self.model = genai.GenerativeModel("gemini-1.5-flash")
+        # Prioritized model list for 2026 fallback
+        self.model_names = [
+            "gemini-3.1-flash-lite", # Best for RPM
+            "gemini-3.1-flash",      # More powerful
+            "gemini-1.5-flash",      # High-quota legacy backup
+        ]
+        self._models = {name: genai.GenerativeModel(name) for name in self.model_names}
+        self.current_model_index = 0
+
+    async def _generate_with_fallback(self, prompt: str) -> str:
+        """Attempts generation with primary model, falling back on 429 errors."""
+        last_error = None
+        
+        # Try each model in sequence starting from the current index (or 0)
+        for i in range(len(self.model_names)):
+            idx = (self.current_model_index + i) % len(self.model_names)
+            model_name = self.model_names[idx]
+            model = self._models[model_name]
+            
+            try:
+                response = await model.generate_content_async(prompt)
+                self.current_model_index = idx # Stick with working model
+                return response.text
+            except Exception as e:
+                last_error = e
+                # If it's a rate limit error, try the next model
+                if "429" in str(e) or "quota" in str(e).lower():
+                    continue
+                # For other errors (safety, etc.), return a clean message
+                break
+        
+        raise last_error if last_error else Exception("All AI models failed")
 
     def _get_cached(self, key: str):
         """Return cached data if still fresh, else None."""
@@ -70,8 +100,7 @@ class AIService:
 
         try:
             # Use async version to avoid blocking the event loop
-            response = await self.model.generate_content_async(prompt)
-            json_str = response.text.strip()
+            json_str = (await self._generate_with_fallback(prompt)).strip()
 
             # Extract JSON from markdown fences if present
             if "```json" in json_str:
@@ -131,8 +160,8 @@ class AIService:
         """
 
         try:
-            response = await self.model.generate_content_async(system_prompt)
-            return response.text
+            ai_response = await self._generate_with_fallback(system_prompt)
+            return ai_response
         except Exception as e:
             print(f"Gemini Chat API error: {e}")
             return "Sorry, I'm currently experiencing technical difficulties. Please try again later."
@@ -174,8 +203,7 @@ class AIService:
         """
 
         try:
-            response = await self.model.generate_content_async(prompt)
-            json_str = response.text.strip()
+            json_str = (await self._generate_with_fallback(prompt)).strip()
             if "```json" in json_str:
                 json_str = json_str.split("```json")[1].split("```")[0]
             elif "```" in json_str:
@@ -225,8 +253,8 @@ class AIService:
         """
 
         try:
-            response = await self.model.generate_content_async(prompt)
-            return {"assignment": response.text}
+            response_text = await self._generate_with_fallback(prompt)
+            return {"assignment": response_text}
         except Exception as e:
             print(f"Gemini API error (workload): {e}")
             return {"assignment": "Unable to generate workload optimization at this time."}

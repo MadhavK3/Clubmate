@@ -140,6 +140,8 @@ async def clubmate_chat(
     current_user=Depends(get_current_user),
 ):
     """ClubMate AI Chat Assistant powered by Gemini."""
+    from app.main import logger
+    logger.info(f"AI Chat request for club {club_id} from user {current_user.id}")
     try:
         ai_response = await ai_service.get_chat_response(
             user_id=current_user.id,
@@ -148,10 +150,10 @@ async def clubmate_chat(
         )
         return {"response": ai_response}
     except Exception as e:
-        print(f"Error processing AI chat request: {e}")
+        logger.error(f"Error processing AI chat request: {str(e)}")
         raise HTTPException(
             status_code=500,
-            detail="AI Assistant is currently unavailable. Please try again later.",
+            detail=f"AI Assistant error: {str(e)}",
         )
 
 

@@ -50,11 +50,13 @@ app.include_router(ai.router, prefix="/ai", tags=["AI"])
 app.include_router(resume.router, prefix="/resume", tags=["Resume"])
 
 
-@app.get("/")
-async def root():
-    return {"message": "Smart Club Hub API is running!"}
-
-
-@app.get("/health")
+@app.get("/", tags=["Health"])
+@app.get("/health", tags=["Health"])
+@app.get("/health/", tags=["Health"])
 async def health_check():
-    return {"status": "healthy", "version": "1.0.0"}
+    logger.info("Health check hit")
+    return {
+        "status": "healthy",
+        "version": settings.version if hasattr(settings, 'version') else "1.0.0",
+        "timestamp": time.time()
+    }
