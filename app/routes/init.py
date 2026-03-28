@@ -1,3 +1,0 @@
-"""
-Routes module for Collabverse
-"""
