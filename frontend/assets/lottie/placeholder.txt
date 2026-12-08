@@ -1,0 +1,28 @@
+# Lottie Animations Directory
+
+This directory contains all the Lottie animation files used in the Smart Club Hub app.
+
+## Structure:
+- onboarding/ - Onboarding screen animations
+- loading/ - Loading state animations
+- success/ - Success feedback animations
+- error/ - Error state animations
+- celebrations/ - Achievement and celebration animations
+- interactions/ - User interaction animations
+
+## Supported Files:
+- collaboration.json - Smart collaboration animation
+- ai_analytics.json - AI-powered insights animation
+- gamification.json - Gamified engagement animation
+- analytics.json - Real-time analytics animation
+- loading.json - General loading animation
+- success.json - Success feedback animation
+- error.json - Error state animation
+- celebration.json - Achievement celebration animation
+
+## Usage Guidelines:
+- Keep file sizes under 500KB for optimal performance
+- Use appropriate animation durations (2-5 seconds)
+- Ensure animations loop smoothly
+- Test on different devices for performance
+- Consider providing fallback static images

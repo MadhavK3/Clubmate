@@ -1,0 +1,24 @@
+# Icons Directory
+
+This directory contains all the custom icon assets used in the Smart Club Hub app.
+
+## Structure:
+- navigation/ - Navigation and tab icons
+- actions/ - Action button icons
+- features/ - Feature-specific icons
+- social/ - Social media and sharing icons
+- status/ - Status and state icons
+- categories/ - Category and classification icons
+
+## Supported Formats:
+- SVG (recommended for scalability)
+- PNG (for complex icons with transparency)
+- ICO (for app icons)
+
+## Icon Guidelines:
+- Use consistent stroke width (2px recommended)
+- Maintain consistent corner radius
+- Use 24x24px base size for standard icons
+- Provide multiple sizes for different use cases
+- Ensure icons work well in both light and dark themes
+- Use Lucide icon style for consistency

@@ -1,0 +1,23 @@
+# Images Directory
+
+This directory contains all the image assets used in the Smart Club Hub app.
+
+## Structure:
+- logos/ - App logos and branding assets
+- avatars/ - User profile pictures and avatars
+- backgrounds/ - Background images and patterns
+- icons/ - Custom icon assets
+- events/ - Event-related images
+- achievements/ - Badge and achievement images
+
+## Supported Formats:
+- PNG (recommended for transparency)
+- JPG/JPEG (for photos)
+- SVG (for scalable icons)
+- WebP (for optimized web images)
+
+## Optimization Guidelines:
+- Use appropriate image sizes for different screen densities
+- Compress images to reduce app size
+- Use vector graphics (SVG) when possible for scalability
+- Consider using WebP format for better compression
