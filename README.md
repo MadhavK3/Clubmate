@@ -1,122 +1,100 @@
-# Clubmate — Smart Club Hub 🎓✨
+# Clubmate: Event Management Platform
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)
-![Backend](https://img.shields.io/badge/Backend-FastAPI-009688.svg?logo=fastapi&logoColor=white)
-![Frontend](https://img.shields.io/badge/Frontend-Flutter-02569B.svg?logo=flutter&logoColor=white)
-![Database](https://img.shields.io/badge/Database-Supabase-3ECF8E.svg?logo=supabase&logoColor=white)
-![AI](https://img.shields.io/badge/AI-Google%20Gemini-4285F4.svg?logo=google&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.11+-3776AB.svg?logo=python&logoColor=white)
+[![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://github.com/om29dev/Clubmate/graphs/commit-activity)
+[![GitHub license](https://img.shields.io/github/license/om29dev/Clubmate.svg)](https://github.com/om29dev/Clubmate/blob/main/LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
+[![GitHub issues](https://img.shields.io/github/issues/om29dev/Clubmate.svg)](https://github.com/om29dev/Clubmate/issues/)
+[![GitHub stars](https://img.shields.io/github/stars/om29dev/Clubmate.svg?style=social&label=Star&maxAge=2592000)](https://github.com/om29dev/Clubmate/stargazers/)
+[![GitHub forks](https://img.shields.io/github/forks/om29dev/Clubmate.svg?style=social&label=Fork&maxAge=2592000)](https://github.com/om29dev/Clubmate/network/)
+[![made-with-python](https://img.shields.io/badge/Made%20with-Python-1f425f.svg)](https://www.python.org/)
+[![Open Source Love svg1](https://badges.frapsoft.com/os/v1/open-source.svg?v=103)](https://github.com/om29dev/Clubmate)
 
-## Overview 🔭
+## Overview
 
-**Clubmate (Smart Club Hub)** is a full-stack, AI-powered college club management platform designed to streamline how student organizations coordinate tasks, plan events, manage finances, and connect with alumni mentors.
+**Clubmate** is a full-stack, AI-powered event and college club management platform designed to streamline how student organizations coordinate tasks, plan events, manage finances, and connect with alumni mentors.
 
 By combining a **Flutter** cross-platform client with a **FastAPI** backend, **Supabase** (PostgreSQL + Auth), **WebSockets** for real-time club communication, and **Google Gemini** for intelligent recommendations and assistance, Clubmate brings every club workflow into one unified hub.
 
-> "Manage clubs smarter—from AI task recommendations and event planning to real-time collaboration and alumni mentorship."
+## Authors
 
----
+- Madhav Khobare
+- Om Bharambe
+- Atharva Lokhande
+- Sidhant Mattoo
 
-## ✨ Key Features
+## Key Features
 
-- **🤖 AI-Powered Club Assistant & Insights**
+- **AI-Powered Club Assistant and Insights**
   - **ClubMate Chat**: Conversational AI assistant tailored to each club's context and member skills.
   - **Smart Task Recommendations**: Personalized task suggestions matched to member skills and club goals.
-  - **AI Event Planner**: Generates unique event ideas with category, estimated attendance, difficulty, duration, and required resources.
-  - **Growth & Engagement Insights**: Real-time metrics on task completion, member participation, and club activity.
-- **📋 Club & Task Management**
+  - **AI Event Planner**: Generates event ideas with category, estimated attendance, difficulty, duration, and required resources.
+  - **Growth and Engagement Insights**: Real-time metrics on task completion, member participation, and club activity.
+- **Club and Task Management**
   - Create and join clubs with role-based access (`admin`, `lead`, `member`, `treasurer`, `president`, `faculty`, `alumni`).
   - Full task lifecycle management with priorities, due dates, assignees, and club analytics.
-- **📅 Event Planning**
+- **Event Planning**
   - Create, update, and track club events with dates, locations, categories, and capacity limits.
-- **💰 Role-Restricted Finance Tracking**
+- **Role-Restricted Finance Tracking**
   - Income and expense tracking restricted to `admin` and `treasurer` roles, with monthly and category breakdowns.
-- **🎓 Alumni Mentorship Connect**
+- **Alumni Mentorship Connect**
   - Browse available alumni mentors by skills and request mentorship connections.
-- **⚡ Real-Time Club Messaging**
+- **Real-Time Club Messaging**
   - Club-scoped WebSocket rooms (`/clubs/ws/{club_id}`) with optional JWT authentication.
-- **📄 Resume Builder**
+- **Resume Builder**
   - Generate and download user resumes from profile data.
 
----
-
-## 🏗️ Tech Stack
+## Tech Stack
 
 | Layer | Technology |
 | :--- | :--- |
 | **Frontend** | Flutter, Dart, Riverpod, Dio, Flutter ScreenUtil, FL Chart, Syncfusion Charts |
 | **Backend** | Python, FastAPI, Uvicorn, Gunicorn, Pydantic v2 |
-| **Database & Auth** | Supabase (PostgreSQL + JWT Auth) |
-| **AI Engine** | Google Gemini (`google-generativeai`) with automatic model fallback & caching |
+| **Database and Auth** | Supabase (PostgreSQL + JWT Auth) |
+| **AI Engine** | Google Gemini (`google-generativeai`) with automatic model fallback and caching |
 | **Real-Time** | FastAPI WebSockets (`ConnectionManager`) |
 | **Deployment** | Render (`render.yaml`, `Procfile`) |
 
----
-
-## 📁 Project Structure
+## Project Structure
 
 ```text
-Clubmate-Hacktopia-backend/
-├── README.md                        # Project documentation
+Clubmate/
+├── README.md
+├── LICENSE
+├── CONTRIBUTING.md
+├── SECURITY.md
 ├── backend/                         # FastAPI + Supabase + Gemini AI backend
 │   ├── app/
-│   │   ├── auth/
-│   │   │   ├── __init__.py
-│   │   │   └── dependencies.py      # JWT verification & role-based access control
-│   │   ├── database/
-│   │   │   ├── __init__.py
-│   │   │   └── supabase_client.py   # Lazy Supabase client wrapper
-│   │   ├── routes/
-│   │   │   ├── ai.py                # AI event suggestions, growth insights, chat, engagement
-│   │   │   ├── alumni.py            # Alumni mentors & connection requests
-│   │   │   ├── auth.py              # Signup, login, logout
-│   │   │   ├── clubs.py             # Club CRUD, membership, WebSocket chat
-│   │   │   ├── events.py            # Event CRUD & AI suggestions
-│   │   │   ├── finance.py           # Finance records & analytics (admin/treasurer)
-│   │   │   ├── resume.py            # Resume generation & download
-│   │   │   ├── tasks.py             # Tasks, analytics, AI recommendations
-│   │   │   └── users.py             # User profile, skills, social links, clubs
-│   │   ├── schemas/
-│   │   │   ├── __init__.py
-│   │   │   ├── club.py
-│   │   │   ├── extended.py
-│   │   │   ├── requests.py
-│   │   │   └── user.py
-│   │   ├── services/
-│   │   │   ├── __init__.py
-│   │   │   ├── ai_service.py        # Gemini integration, caching, fallback
-│   │   │   ├── analytics_service.py # Club task & skill analytics
-│   │   │   └── realtime_service.py  # WebSocket connection manager
-│   │   ├── __init__.py
+│   │   ├── auth/                    # JWT verification & role-based access control
+│   │   ├── database/                # Lazy Supabase client wrapper
+│   │   ├── routes/                  # API routers (ai, alumni, auth, clubs, events, finance, resume, tasks, users)
+│   │   ├── schemas/                 # Pydantic request/response models
+│   │   ├── services/                # Gemini AI, analytics, and WebSocket services
 │   │   ├── config.py                # Pydantic Settings
 │   │   └── main.py                  # FastAPI app, CORS, middleware, routers
-│   ├── DEPLOYMENT.md                # Deployment guide
-│   ├── DEPLOYMENT_CHECKLIST.md      # Pre-deployment checklist
-│   ├── env.template                 # Environment variable template
-│   ├── Procfile                     # Gunicorn/Uvicorn start command
-│   ├── render.yaml                  # Render blueprint
-│   ├── requirements.txt             # Python dependencies
-│   └── runtime.txt                  # Python runtime version
+│   ├── DEPLOYMENT.md
+│   ├── DEPLOYMENT_CHECKLIST.md
+│   ├── env.template
+│   ├── Procfile
+│   ├── render.yaml
+│   ├── requirements.txt
+│   └── runtime.txt
 └── frontend/                        # Flutter application
     ├── android/                     # Android platform files
     ├── assets/                      # Images, Lottie animations, icons
     ├── lib/
     │   ├── models/                  # Data models & JSON serialization
     │   ├── providers/               # Riverpod state management
-    │   ├── screens/                 # App screens (dashboard, AI, events, finance, etc.)
+    │   ├── screens/                 # App screens
     │   ├── services/                # API service & AI task allocator
     │   ├── theme/                   # Light/dark themes
     │   ├── utils/                   # Constants, helpers, route transitions
-    │   ├── widgets/                 # Reusable animated & glassmorphic widgets
+    │   ├── widgets/                 # Reusable widgets
     │   └── main.dart                # Application entry point
     ├── analysis_options.yaml
-    ├── pubspec.yaml
-    └── README.md
+    └── pubspec.yaml
 ```
 
----
-
-## 🔌 API Overview
+## API Overview
 
 Interactive Swagger docs are available at `/docs` and ReDoc at `/redoc` when the backend is running.
 
@@ -133,11 +111,10 @@ Interactive Swagger docs are available at `/docs` and ReDoc at `/redoc` when the
 | `/ai` | `GET /ai/event-suggestions/{club_id}`, `GET /ai/growth-insights/{club_id}`, `POST /ai/chat/{club_id}`, `GET /ai/engagement-insights/{club_id}` |
 | `/resume` | `POST /resume/generate`, `GET /resume/download/{file_id}` |
 
----
-
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
+
 - **Python 3.11+**
 - **Flutter SDK** (`>=3.0.0 <4.0.0`)
 - A **Supabase** project (URL + anon/service key)
@@ -145,14 +122,12 @@ Interactive Swagger docs are available at `/docs` and ReDoc at `/redoc` when the
 
 ### 1. Backend Setup
 
-```bash
+```powershell
 cd backend
 python -m venv .venv
-# Windows: .venv\Scripts\activate
-# macOS/Linux: source .venv/bin/activate
-
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-cp env.template .env
+Copy-Item env.template .env
 ```
 
 Edit `backend/.env` with your credentials:
@@ -168,22 +143,39 @@ ALLOWED_ORIGINS=*
 
 Run the development server:
 
-```bash
+```powershell
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
 ### 2. Frontend Setup
 
-```bash
+```powershell
 cd frontend
 flutter pub get
 flutter run
 ```
 
+To build a release APK:
+
+```powershell
+cd frontend
+flutter build apk --release
+```
+
 > **Note:** Update `AppConstants.baseUrl` in `frontend/lib/utils/constants.dart` if pointing to a local backend (e.g., `http://10.0.2.2:8000` for Android Emulator or `http://localhost:8000` for web/desktop).
 
----
+## Deployment
 
-## ☁️ Deployment
+The backend is configured for **Render** via [backend/render.yaml](backend/render.yaml) and [backend/Procfile](backend/Procfile). See [backend/DEPLOYMENT.md](backend/DEPLOYMENT.md) and [backend/DEPLOYMENT_CHECKLIST.md](backend/DEPLOYMENT_CHECKLIST.md) for step-by-step instructions.
 
-The backend is configured for **Render** via [backend/render.yaml](file:///c:/Users/MADHAV/Downloads/master/Clubmate-Hacktopia-backend/backend/render.yaml) and [backend/Procfile](file:///c:/Users/MADHAV/Downloads/master/Clubmate-Hacktopia-backend/backend/Procfile). See [backend/DEPLOYMENT.md](file:///c:/Users/MADHAV/Downloads/master/Clubmate-Hacktopia-backend/backend/DEPLOYMENT.md) and [backend/DEPLOYMENT_CHECKLIST.md](file:///c:/Users/MADHAV/Downloads/master/Clubmate-Hacktopia-backend/backend/DEPLOYMENT_CHECKLIST.md) for step-by-step instructions.
+## Contributing
+
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a pull request.
+
+## Security
+
+To report a security vulnerability, please review [SECURITY.md](SECURITY.md).
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
