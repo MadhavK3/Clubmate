@@ -264,7 +264,7 @@ class _GamificationScreenState extends State<GamificationScreen>
         SizedBox(height: 16.h),
         
         SizedBox(
-          height: 120.h,
+          height: 140.h,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             itemCount: _recentBadges.length,
@@ -287,10 +287,11 @@ class _GamificationScreenState extends State<GamificationScreen>
   Widget _buildBadgeCard(BadgeData badge) {
     return GlassCard(
       child: Container(
-        width: 100.w,
-        padding: EdgeInsets.all(12.w),
+        width: 105.w,
+        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
           children: [
             Container(
               width: 50.w,
@@ -310,15 +311,17 @@ class _GamificationScreenState extends State<GamificationScreen>
             
             SizedBox(height: 8.h),
             
-            Text(
-              badge.name,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
+            Flexible(
+              child: Text(
+                badge.name,
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                ),
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
               ),
-              textAlign: TextAlign.center,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
             ),
             
             if (!badge.isEarned) ...[

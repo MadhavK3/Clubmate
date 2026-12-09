@@ -15,13 +15,6 @@
 
 By combining a **Flutter** cross-platform client with a **FastAPI** backend, **Supabase** (PostgreSQL + Auth), **WebSockets** for real-time club communication, and **Google Gemini** for intelligent recommendations and assistance, Clubmate brings every club workflow into one unified hub.
 
-## Authors
-
-- Madhav Khobare
-- Om Bharambe
-- Atharva Lokhande
-- Sidhant Mattoo
-
 ## Key Features
 
 - **AI-Powered Club Assistant and Insights**
@@ -42,6 +35,16 @@ By combining a **Flutter** cross-platform client with a **FastAPI** backend, **S
   - Club-scoped WebSocket rooms (`/clubs/ws/{club_id}`) with optional JWT authentication.
 - **Resume Builder**
   - Generate and download user resumes from profile data.
+
+## Screenshots
+
+| Projects | Events | Members | Finances |
+| :---: | :---: | :---: | :---: |
+| ![Active Projects](docs/images/projects.webp) | ![Upcoming Events](docs/images/events.webp) | ![Club Members](docs/images/members.webp) | ![Club Finances](docs/images/finances.webp) |
+
+| ClubMate AI | AI Resume Builder | Community Hub | Gamification Hub |
+| :---: | :---: | :---: | :---: |
+| ![ClubMate AI](docs/images/ai_chat.webp) | ![AI Resume Builder](docs/images/ai_resume.webp) | ![Community Hub](docs/images/community_alumni.webp) | ![Gamification Hub](docs/images/gamification.webp) |
 
 ## Tech Stack
 
@@ -122,6 +125,14 @@ Interactive Swagger docs are available at `/docs` and ReDoc at `/redoc` when the
 
 ### 1. Backend Setup
 
+Using the setup script (Windows PowerShell):
+
+```powershell
+.\scripts\setup-backend.ps1
+```
+
+Or set up manually:
+
 ```powershell
 cd backend
 python -m venv .venv
@@ -141,13 +152,29 @@ DATABASE_URL=your_database_url_here
 ALLOWED_ORIGINS=*
 ```
 
-Run the development server:
+Run the development server (automatically forwards the port via `adb reverse` if an Android device is connected):
+
+```powershell
+.\scripts\start-backend.ps1
+```
+
+Or run `uvicorn` directly from `backend/`:
 
 ```powershell
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-### 2. Frontend Setup
+### 2. Local Supabase Setup (Optional)
+
+Start local Supabase services and apply migrations:
+
+```powershell
+.\scripts\setup-supabase.ps1
+```
+
+Pass `-ResetDb` to reset the local database and re-apply all migrations.
+
+### 3. Frontend Setup
 
 ```powershell
 cd frontend
@@ -188,14 +215,9 @@ flutter test
 
 The backend is configured for **Render** via [backend/render.yaml](backend/render.yaml) and [backend/Procfile](backend/Procfile). See [backend/DEPLOYMENT.md](backend/DEPLOYMENT.md) and [backend/DEPLOYMENT_CHECKLIST.md](backend/DEPLOYMENT_CHECKLIST.md) for step-by-step instructions.
 
-## Contributing
+## Authors
 
-Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a pull request.
-
-## Security
-
-To report a security vulnerability, please review [SECURITY.md](SECURITY.md).
-
-## License
-
-This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+- Madhav Khobare
+- Om Bharambe
+- Atharva Lokhande
+- Sidhant Mattoo

@@ -91,7 +91,7 @@ class _FinancesTabState extends State<FinancesTab> {
                   "Club Finances",
                   style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                     fontWeight: FontWeight.bold,
-                    color: Colors.white,
+                    color: Colors.black,
                   ),
                 ),
                 const Spacer(),
@@ -180,7 +180,7 @@ class _FinancesTabState extends State<FinancesTab> {
                   "Recent Transactions",
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.bold,
-                    color: Colors.white,
+                    color: Colors.black,
                   ),
                 ),
                 SizedBox(height: 12.h),
@@ -560,7 +560,7 @@ class _FinancesTabState extends State<FinancesTab> {
               "Funding Information",
               style: Theme.of(context).textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.bold,
-                color: Colors.white,
+                color: Colors.black,
               ),
             ),
             SizedBox(height: 16.h),
@@ -581,7 +581,7 @@ class _FinancesTabState extends State<FinancesTab> {
                       Text(
                         "Total Funding",
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: Colors.white.withOpacity(0.8),
+                          color: Colors.black.withOpacity(0.8),
                         ),
                       ),
                       Text(
@@ -617,7 +617,7 @@ class _FinancesTabState extends State<FinancesTab> {
                     child: Text(
                       source.sourceName,
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: Colors.white,
+                        color: Colors.black,
                         fontWeight: FontWeight.w500,
                       ),
                     ),

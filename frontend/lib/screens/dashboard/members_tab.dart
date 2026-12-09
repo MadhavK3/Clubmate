@@ -368,12 +368,15 @@ class _MembersTabState extends State<MembersTab> {
                 children: [
                   Row(
                     children: [
-                      Text(
-                        member.name,
-                        style:
-                            Theme.of(context).textTheme.titleMedium?.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                ),
+                      Flexible(
+                        child: Text(
+                          member.name,
+                          overflow: TextOverflow.ellipsis,
+                          style:
+                              Theme.of(context).textTheme.titleMedium?.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                        ),
                       ),
                       SizedBox(width: 8.w),
                       Container(
@@ -385,6 +388,7 @@ class _MembersTabState extends State<MembersTab> {
                         ),
                         child: Text(
                           member.role,
+                          overflow: TextOverflow.ellipsis,
                           style:
                               Theme.of(context).textTheme.bodySmall?.copyWith(
                                     color: _getRoleColor(member.role),
@@ -397,44 +401,61 @@ class _MembersTabState extends State<MembersTab> {
                   SizedBox(height: 4.h),
                   Text(
                     "${member.department} • ${member.year}",
+                    overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: Colors.grey,
                         ),
                   ),
                   SizedBox(height: 8.h),
-                  Row(
+                  Wrap(
+                    spacing: 12.w,
+                    runSpacing: 4.h,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
-                      Icon(
-                        Icons.star_rounded,
-                        size: 14.w,
-                        color: AppTheme.warning,
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.star_rounded,
+                            size: 14.w,
+                            color: AppTheme.warning,
+                          ),
+                          SizedBox(width: 4.w),
+                          Text(
+                            "${member.xp} XP",
+                            style:
+                                Theme.of(context).textTheme.bodySmall?.copyWith(
+                                      color: AppTheme.warning,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                          ),
+                        ],
                       ),
-                      SizedBox(width: 4.w),
-                      Text(
-                        "${member.xp} XP",
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: AppTheme.warning,
-                              fontWeight: FontWeight.w600,
-                            ),
-                      ),
-                      SizedBox(width: 16.w),
-                      Icon(
-                        Icons.calendar_today_rounded,
-                        size: 14.w,
-                        color: Colors.grey,
-                      ),
-                      SizedBox(width: 4.w),
-                      Text(
-                        "Joined ${_formatJoinDate(member.joinDate)}",
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: Colors.grey,
-                            ),
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.calendar_today_rounded,
+                            size: 14.w,
+                            color: Colors.grey,
+                          ),
+                          SizedBox(width: 4.w),
+                          Text(
+                            "Joined ${_formatJoinDate(member.joinDate)}",
+                            style:
+                                Theme.of(context).textTheme.bodySmall?.copyWith(
+                                      color: Colors.grey,
+                                    ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
                 ],
               ),
             ),
+
+            SizedBox(width: 8.w),
 
             // Badges
             Container(

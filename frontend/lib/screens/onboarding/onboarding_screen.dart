@@ -216,11 +216,12 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   }
 
   Widget _buildOnboardingPage(OnboardingData data) {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 30.w),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
+    return Center(
+      child: SingleChildScrollView(
+        padding: EdgeInsets.symmetric(horizontal: 30.w, vertical: 16.h),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
           // Lottie Animation
           FadeInDown(
             duration: const Duration(milliseconds: 800),
@@ -297,7 +298,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
               textAlign: TextAlign.center,
             ),
           ),
-        ],
+          ],
+        ),
       ),
     );
   }

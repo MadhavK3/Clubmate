@@ -146,6 +146,50 @@ class AuthNotifier extends StateNotifier<AuthState> {
     }
   }
 
+  Future<bool> updateProfile({
+    required String name,
+    required String role,
+    required List<String> skills,
+    Map<String, String>? socialLinks,
+  }) async {
+    if (state.user == null) {
+      state = state.copyWith(isLoading: false, error: "User not authenticated.");
+      return false;
+    }
+
+    state = state.copyWith(isLoading: true, error: null);
+    try {
+      try {
+        await _apiService.updateUserSkills(skills);
+      } catch (_) {
+        // Continue with local persistence if backend skills endpoint is unavailable
+      }
+
+      final updatedUser = state.user!.copyWith(
+        name: name,
+        role: role,
+        skills: skills,
+        profileImageUrl: state.user!.profileImageUrl,
+        socialLinks: socialLinks,
+        updatedAt: DateTime.now(),
+      );
+
+      await _apiService.storage.write(
+        key: AppConstants.userDataKey,
+        value: jsonEncode(updatedUser.toJson()),
+      );
+
+      state = state.copyWith(isLoading: false, user: updatedUser);
+      return true;
+    } catch (e) {
+      state = state.copyWith(
+        isLoading: false,
+        error: "Failed to update profile: ${e.toString()}",
+      );
+      return false;
+    }
+  }
+
   Future<void> refreshUser() async {
     try {
       final userData = await _apiService.getUserProfile();
