@@ -15,6 +15,7 @@ class AIAssistantScreen extends ConsumerStatefulWidget {
 class _AIAssistantScreenState extends ConsumerState<AIAssistantScreen>
     with TickerProviderStateMixin {
   final TextEditingController _messageController = TextEditingController();
+  final ScrollController _scrollController = ScrollController();
   final List<ChatMessage> _messages = [
     ChatMessage(
       text: "Hello! I'm ClubMate, your AI assistant. How can I help you today?",
@@ -47,24 +48,38 @@ class _AIAssistantScreenState extends ConsumerState<AIAssistantScreen>
   @override
   void dispose() {
     _messageController.dispose();
+    _scrollController.dispose();
     _typingAnimationController.dispose();
     super.dispose();
   }
 
+  void _scrollToBottom() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_scrollController.hasClients) {
+        _scrollController.animateTo(
+          _scrollController.position.maxScrollExtent,
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeOut,
+        );
+      }
+    });
+  }
+
   void _sendMessage(String text) async {
-    if (text.trim().isEmpty) return;
+    final message = text.trim();
+    if (message.isEmpty) return;
 
     setState(() {
       _messages.add(ChatMessage(
-        text: text,
+        text: message,
         isUser: true,
         timestamp: DateTime.now(),
       ));
       _isTyping = true;
     });
 
-    final message = _messageController.text;
     _messageController.clear();
+    _scrollToBottom();
 
     try {
       final apiService = ref.read(apiServiceProvider);
@@ -79,6 +94,7 @@ class _AIAssistantScreenState extends ConsumerState<AIAssistantScreen>
         ));
         _isTyping = false;
       });
+      _scrollToBottom();
     } catch (e) {
       setState(() {
         _messages.add(ChatMessage(
@@ -88,6 +104,7 @@ class _AIAssistantScreenState extends ConsumerState<AIAssistantScreen>
         ));
         _isTyping = false;
       });
+      _scrollToBottom();
     }
   }
 
@@ -122,61 +139,100 @@ class _AIAssistantScreenState extends ConsumerState<AIAssistantScreen>
   }
 
   Widget _buildHeader() {
-    return Padding(
-      padding: EdgeInsets.all(20.w),
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+      decoration: BoxDecoration(
+        color: Colors.black.withOpacity(0.12),
+        border: Border(
+          bottom: BorderSide(
+            color: Colors.white.withOpacity(0.12),
+          ),
+        ),
+      ),
       child: Row(
         children: [
           IconButton(
             onPressed: () => Navigator.pop(context),
             icon: const Icon(
-              Icons.arrow_back_ios_rounded,
+              Icons.arrow_back_ios_new_rounded,
               color: Colors.white,
+              size: 20,
             ),
           ),
           Container(
-            width: 50.w,
-            height: 50.h,
+            width: 44.w,
+            height: 44.w,
             decoration: BoxDecoration(
-              gradient: AppTheme.primaryGradient,
+              color: Colors.white.withOpacity(0.16),
               shape: BoxShape.circle,
+              border: Border.all(
+                color: Colors.white.withOpacity(0.35),
+                width: 1.5,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.15),
+                  blurRadius: 10,
+                  offset: const Offset(0, 4),
+                ),
+              ],
             ),
             child: const Icon(
-              Icons.smart_toy_rounded,
+              Icons.auto_awesome_rounded,
               color: Colors.white,
-              size: 24,
+              size: 22,
             ),
           ),
-          SizedBox(width: 16.w),
+          SizedBox(width: 12.w),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   "ClubMate AI",
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
                         color: Colors.white,
                         fontWeight: FontWeight.bold,
                       ),
                 ),
                 Text(
                   "Your intelligent club assistant",
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: Colors.white.withOpacity(0.8),
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: Colors.white.withOpacity(0.78),
                       ),
                 ),
               ],
             ),
           ),
           Container(
-            padding: EdgeInsets.all(8.w),
+            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
             decoration: BoxDecoration(
-              color: AppTheme.success.withOpacity(0.2),
-              borderRadius: BorderRadius.circular(12.r),
+              color: AppTheme.success.withOpacity(0.18),
+              borderRadius: BorderRadius.circular(20.r),
+              border: Border.all(
+                color: AppTheme.success.withOpacity(0.45),
+              ),
             ),
-            child: Icon(
-              Icons.circle,
-              color: AppTheme.success,
-              size: 8.w,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 7.w,
+                  height: 7.w,
+                  decoration: const BoxDecoration(
+                    color: AppTheme.success,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+                SizedBox(width: 5.w),
+                Text(
+                  "Online",
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w600,
+                      ),
+                ),
+              ],
             ),
           ),
         ],
@@ -186,7 +242,8 @@ class _AIAssistantScreenState extends ConsumerState<AIAssistantScreen>
 
   Widget _buildChatMessages() {
     return ListView.builder(
-      padding: EdgeInsets.symmetric(horizontal: 20.w),
+      controller: _scrollController,
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
       itemCount: _messages.length + (_isTyping ? 1 : 0),
       itemBuilder: (context, index) {
         if (index == _messages.length && _isTyping) {
@@ -214,13 +271,16 @@ class _AIAssistantScreenState extends ConsumerState<AIAssistantScreen>
         if (!message.isUser) ...[
           Container(
             width: 32.w,
-            height: 32.h,
+            height: 32.w,
             decoration: BoxDecoration(
-              gradient: AppTheme.primaryGradient,
+              color: Colors.white.withOpacity(0.16),
               shape: BoxShape.circle,
+              border: Border.all(
+                color: Colors.white.withOpacity(0.3),
+              ),
             ),
             child: const Icon(
-              Icons.smart_toy_rounded,
+              Icons.auto_awesome_rounded,
               color: Colors.white,
               size: 16,
             ),
@@ -229,12 +289,15 @@ class _AIAssistantScreenState extends ConsumerState<AIAssistantScreen>
         ],
         Flexible(
           child: Container(
-            constraints: BoxConstraints(maxWidth: 0.7.sw),
+            constraints: BoxConstraints(maxWidth: 0.72.sw),
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
             decoration: BoxDecoration(
               color: message.isUser
-                  ? Colors.white.withOpacity(0.2)
-                  : Colors.white.withOpacity(0.1),
+                  ? Colors.white.withOpacity(0.22)
+                  : Colors.black.withOpacity(0.18),
+              border: Border.all(
+                color: Colors.white.withOpacity(message.isUser ? 0.28 : 0.14),
+              ),
               borderRadius: BorderRadius.circular(20.r).copyWith(
                 bottomLeft:
                     message.isUser ? Radius.circular(20.r) : Radius.circular(4.r),
@@ -402,44 +465,62 @@ class _AIAssistantScreenState extends ConsumerState<AIAssistantScreen>
 
   Widget _buildMessageInput() {
     return Container(
-      padding: EdgeInsets.all(20.w),
+      padding: EdgeInsets.fromLTRB(16.w, 10.h, 16.w, 16.h),
+      decoration: BoxDecoration(
+        color: Colors.black.withOpacity(0.12),
+        border: Border(
+          top: BorderSide(
+            color: Colors.white.withOpacity(0.12),
+          ),
+        ),
+      ),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           Expanded(
             child: Container(
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(25.r),
+                color: Colors.white.withOpacity(0.14),
+                borderRadius: BorderRadius.circular(26.r),
                 border: Border.all(
-                  color: Colors.white.withOpacity(0.2),
+                  color: Colors.white.withOpacity(0.26),
                 ),
               ),
               child: TextField(
                 controller: _messageController,
                 style: const TextStyle(color: Colors.white),
+                cursorColor: Colors.white,
+                textInputAction: TextInputAction.send,
+                minLines: 1,
+                maxLines: 4,
                 decoration: InputDecoration(
+                  filled: false,
                   hintText: "Ask ClubMate anything...",
                   hintStyle: TextStyle(
-                    color: Colors.white.withOpacity(0.6),
+                    color: Colors.white.withOpacity(0.65),
                   ),
                   border: InputBorder.none,
+                  enabledBorder: InputBorder.none,
+                  focusedBorder: InputBorder.none,
                   contentPadding: EdgeInsets.symmetric(
-                    horizontal: 20.w,
+                    horizontal: 18.w,
                     vertical: 12.h,
                   ),
                 ),
-                maxLines: null,
                 onSubmitted: _sendMessage,
               ),
             ),
           ),
-          SizedBox(width: 12.w),
+          SizedBox(width: 10.w),
           Container(
-            width: 50.w,
-            height: 50.h,
+            width: 48.w,
+            height: 48.w,
             decoration: BoxDecoration(
-              gradient: AppTheme.primaryGradient,
+              color: Colors.white.withOpacity(0.22),
               shape: BoxShape.circle,
+              border: Border.all(
+                color: Colors.white.withOpacity(0.35),
+              ),
             ),
             child: IconButton(
               onPressed: () => _sendMessage(_messageController.text),

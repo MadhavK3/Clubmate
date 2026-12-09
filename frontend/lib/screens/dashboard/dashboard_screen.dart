@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:smart_club_hub/providers/auth_provider.dart';
 import 'package:smart_club_hub/screens/dashboard/events_tab.dart';
 import 'package:smart_club_hub/screens/dashboard/finances_tab.dart';
 import 'package:smart_club_hub/screens/dashboard/members_tab.dart';
 import 'package:smart_club_hub/screens/dashboard/projects_tab.dart';
 import 'package:smart_club_hub/screens/gamification/gamification_screen.dart';
-import 'package:smart_club_hub/screens/profile/profile_management_screen.dart';
+import 'package:smart_club_hub/screens/profile/profile_screen.dart';
+import 'package:smart_club_hub/screens/settings/settings_screen.dart';
 import 'package:smart_club_hub/screens/engagement/student_engagement_screen.dart';
 import 'package:smart_club_hub/screens/chat/chat_groups_screen.dart';
 import 'package:smart_club_hub/screens/community/community_screen.dart';
@@ -42,14 +42,14 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         flexibleSpace: Container(
-          decoration: BoxDecoration(
+          decoration: const BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
               colors: [
-                AppTheme.primaryPurple.withOpacity(0.8),
-                AppTheme.secondaryBlue.withOpacity(0.6),
-                AppTheme.primaryPink.withOpacity(0.4),
+                Color(0xFF1A1625),
+                Color(0xFF2D1B4E),
+                Color(0xFF1E293B),
               ],
             ),
           ),
@@ -73,7 +73,12 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
             return IconButton(
               icon: const Icon(Icons.person, color: Colors.white),
               onPressed: () {
-                _showProfilePopupMenu(context);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const ProfileScreen(),
+                  ),
+                );
               },
             );
           },
@@ -82,7 +87,12 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
           IconButton(
             icon: const Icon(Icons.settings, color: Colors.white),
             onPressed: () {
-              // TODO: Implement settings screen
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const SettingsScreen(),
+                ),
+              );
             },
           ),
         ],
@@ -98,7 +108,6 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
         child: _tabs[_currentIndex],
       ),
       bottomNavigationBar: Container(
-        height: 60.h, // Explicitly set the height to avoid overflow
         decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
@@ -117,6 +126,8 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
           ],
         ),
         child: BottomAppBar(
+          height: 64.h,
+          padding: EdgeInsets.symmetric(horizontal: 8.w),
           color: Colors.transparent,
           elevation: 0,
           shape: const CircularNotchedRectangle(),
@@ -211,15 +222,17 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
+      isScrollControlled: true,
       builder: (context) => Container(
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
         ),
         padding: EdgeInsets.all(20.w),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
             Container(
               width: 40.w,
               height: 4.h,
@@ -307,8 +320,9 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                 // TODO: Navigate to analytics
               },
             ),
-            SizedBox(height: 20.h),
-          ],
+              SizedBox(height: 20.h),
+            ],
+          ),
         ),
       ),
     );
@@ -334,41 +348,5 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
       subtitle: Text(subtitle),
       onTap: onTap,
     );
-  }
-
-  void _showProfilePopupMenu(BuildContext context) {
-    final RenderBox overlay =
-        Overlay.of(context).context.findRenderObject() as RenderBox;
-    showMenu(
-      context: context,
-      position: RelativeRect.fromRect(
-        Rect.fromPoints(
-          const Offset(0, 0),
-          overlay.size.bottomRight(Offset.zero),
-        ),
-        Offset.zero & overlay.size,
-      ),
-      items: [
-        const PopupMenuItem(
-          value: 'edit_profile',
-          child: Text('Edit Profile'),
-        ),
-        const PopupMenuItem(
-          value: 'logout',
-          child: Text('Logout'),
-        ),
-      ],
-    ).then((value) {
-      if (!context.mounted) return;
-      if (value == 'edit_profile') {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-              builder: (context) => const ProfileManagementScreen()),
-        );
-      } else if (value == 'logout') {
-        ref.read(authProvider.notifier).logout();
-      }
-    });
   }
 }

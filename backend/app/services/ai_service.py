@@ -1,4 +1,4 @@
-import google.generativeai as genai
+from google import genai
 from app.config import settings
 from typing import List, Dict
 import json
@@ -14,24 +14,22 @@ class AIService:
     CACHE_TTL = 300  # 5 minutes
 
     def __init__(self):
-        if settings.gemini_api_key:
-            genai.configure(api_key=settings.gemini_api_key)
+        self._client = (
+            genai.Client(api_key=settings.gemini_api_key)
+            if settings.gemini_api_key
+            else None
+        )
         # Prioritized model list for 2026 fallback
         self.model_names = [
             "gemini-3.1-flash-lite", # Best for RPM
             "gemini-3.1-flash",      # More powerful
             "gemini-1.5-flash",      # High-quota legacy backup
         ]
-        self._models = (
-            {name: genai.GenerativeModel(name) for name in self.model_names}
-            if settings.gemini_api_key
-            else {}
-        )
         self.current_model_index = 0
 
     async def _generate_with_fallback(self, prompt: str) -> str:
         """Attempts generation with primary model, falling back on 429 errors."""
-        if not self._models:
+        if not self._client:
             raise RuntimeError("Gemini AI is not configured. Set GEMINI_API_KEY.")
         last_error = None
         
@@ -39,10 +37,12 @@ class AIService:
         for i in range(len(self.model_names)):
             idx = (self.current_model_index + i) % len(self.model_names)
             model_name = self.model_names[idx]
-            model = self._models[model_name]
             
             try:
-                response = await model.generate_content_async(prompt)
+                response = await self._client.aio.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                )
                 self.current_model_index = idx # Stick with working model
                 return response.text
             except Exception as e:

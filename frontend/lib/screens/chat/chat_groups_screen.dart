@@ -188,8 +188,9 @@ class _ChatGroupsScreenState extends State<ChatGroupsScreen>
                 _searchQuery = value;
               });
             },
-            style: const TextStyle(color: Colors.black),
+            style: const TextStyle(color: Colors.white),
             decoration: InputDecoration(
+              filled: false,
               hintText: 'Search groups...',
               hintStyle: TextStyle(color: Colors.white.withOpacity(0.6)),
               prefixIcon: Icon(
@@ -211,6 +212,8 @@ class _ChatGroupsScreenState extends State<ChatGroupsScreen>
                     )
                   : null,
               border: InputBorder.none,
+              enabledBorder: InputBorder.none,
+              focusedBorder: InputBorder.none,
               contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
             ),
           ),

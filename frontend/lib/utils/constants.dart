@@ -39,7 +39,10 @@ class AppConstants {
   static const double fontSizeXXL = 24.0;
   
   // API Endpoints
-  static const String baseUrl = "https://hacktopia-backend-un8o.onrender.com";
+  static const String baseUrl = String.fromEnvironment(
+    'API_BASE_URL',
+    defaultValue: 'http://localhost:8000',
+  );
   static const String authEndpoint = "/auth";
   static const String usersEndpoint = "/users";
   static const String clubsEndpoint = "/clubs";

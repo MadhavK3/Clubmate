@@ -207,7 +207,7 @@ class _CommunityScreenState extends State<CommunityScreen>
                     title: "Total Alumni",
                     value: "156",
                     icon: Icons.school_rounded,
-                    color: AppTheme.primaryPurple,
+                    color: Colors.amberAccent,
                   ),
                 ),
                 SizedBox(width: 12.w),
@@ -216,7 +216,7 @@ class _CommunityScreenState extends State<CommunityScreen>
                     title: "Available Mentors",
                     value: "23",
                     icon: Icons.people_rounded,
-                    color: AppTheme.primaryBlue,
+                    color: Colors.cyanAccent,
                   ),
                 ),
               ],
@@ -239,6 +239,7 @@ class _CommunityScreenState extends State<CommunityScreen>
               child: TextField(
                 style: const TextStyle(color: Colors.white),
                 decoration: InputDecoration(
+                  filled: false,
                   hintText: "Search alumni by name, company, or expertise...",
                   hintStyle: TextStyle(
                     color: Colors.white.withOpacity(0.6),
@@ -248,6 +249,9 @@ class _CommunityScreenState extends State<CommunityScreen>
                     color: Colors.white.withOpacity(0.6),
                   ),
                   border: InputBorder.none,
+                  enabledBorder: InputBorder.none,
+                  focusedBorder: InputBorder.none,
+                  contentPadding: EdgeInsets.symmetric(vertical: 12.h),
                 ),
               ),
             ),
@@ -316,7 +320,7 @@ class _CommunityScreenState extends State<CommunityScreen>
             Text(
               title,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: Colors.grey,
+                color: Colors.white.withOpacity(0.85),
               ),
             ),
           ],
@@ -383,19 +387,20 @@ class _CommunityScreenState extends State<CommunityScreen>
                       Text(
                         alumni.name,
                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          color: Colors.white,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       Text(
                         alumni.role,
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: Colors.grey,
+                          color: Colors.white.withOpacity(0.8),
                         ),
                       ),
                       Text(
                         alumni.company,
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: AppTheme.primaryPurple,
+                          color: Colors.white.withOpacity(0.9),
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -430,13 +435,13 @@ class _CommunityScreenState extends State<CommunityScreen>
                 return Container(
                   padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
                   decoration: BoxDecoration(
-                    color: AppTheme.primaryBlue.withOpacity(0.1),
+                    color: Colors.white.withOpacity(0.15),
                     borderRadius: BorderRadius.circular(8.r),
                   ),
                   child: Text(
                     skill,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: AppTheme.primaryBlue,
+                      color: Colors.white,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -453,14 +458,14 @@ class _CommunityScreenState extends State<CommunityScreen>
                   child: OutlinedButton(
                     onPressed: alumni.isAvailable ? () {} : null,
                     style: OutlinedButton.styleFrom(
-                      side: BorderSide(color: AppTheme.primaryPurple),
+                      side: BorderSide(color: Colors.white.withOpacity(0.6)),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8.r),
                       ),
                     ),
-                    child: Text(
+                    child: const Text(
                       "Connect",
-                      style: TextStyle(color: AppTheme.primaryPurple),
+                      style: TextStyle(color: Colors.white),
                     ),
                   ),
                 ),

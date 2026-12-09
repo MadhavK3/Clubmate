@@ -57,7 +57,7 @@ class _ProjectsTabState extends State<ProjectsTab> {
     return Scaffold(
       backgroundColor: AppTheme.lightBackground,
       body: Padding(
-        padding: EdgeInsets.all(20.w),
+        padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -92,7 +92,7 @@ class _ProjectsTabState extends State<ProjectsTab> {
               ),
             ),
 
-            SizedBox(height: 20.h),
+            SizedBox(height: 14.h),
 
             // Stats Cards
             FadeInUp(
@@ -119,7 +119,7 @@ class _ProjectsTabState extends State<ProjectsTab> {
               ),
             ),
 
-            SizedBox(height: 20.h),
+            SizedBox(height: 14.h),
 
             // Projects List
             Expanded(
@@ -128,7 +128,7 @@ class _ProjectsTabState extends State<ProjectsTab> {
                 itemCount: _projects.length,
                 itemBuilder: (context, index) {
                   return Padding(
-                    padding: EdgeInsets.only(bottom: 16.h),
+                    padding: EdgeInsets.only(bottom: 12.h),
                     child: _buildProjectCard(_projects[index]),
                   );
                 },
@@ -149,7 +149,7 @@ class _ProjectsTabState extends State<ProjectsTab> {
     return GlassCard(
       backgroundColor: Colors.white,
       child: Padding(
-        padding: EdgeInsets.all(16.w),
+        padding: EdgeInsets.all(14.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -181,8 +181,11 @@ class _ProjectsTabState extends State<ProjectsTab> {
             SizedBox(height: 8.h),
             Text(
               title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: Colors.grey,
+                    fontSize: 13.sp,
                   ),
             ),
           ],
@@ -209,7 +212,7 @@ class _ProjectsTabState extends State<ProjectsTab> {
       child: GlassCard(
         backgroundColor: Colors.white,
         child: Padding(
-          padding: EdgeInsets.all(20.w),
+          padding: EdgeInsets.all(16.w),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -266,7 +269,7 @@ class _ProjectsTabState extends State<ProjectsTab> {
                 ],
               ),
 
-              SizedBox(height: 12.h),
+              SizedBox(height: 10.h),
 
               // Description
               Text(
@@ -277,7 +280,7 @@ class _ProjectsTabState extends State<ProjectsTab> {
                     ),
               ),
 
-              SizedBox(height: 16.h),
+              SizedBox(height: 12.h),
 
               // Progress
               Column(
