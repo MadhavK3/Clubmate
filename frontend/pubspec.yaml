@@ -45,7 +45,7 @@ dependencies:
   # Utils
   intl: ^0.18.1
   shared_preferences: ^2.2.2
-  google_fonts: ^6.1.0
+  google_fonts: ^8.0.0
   
   # HTTP & API
   http: ^1.1.0
