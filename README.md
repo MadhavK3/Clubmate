@@ -164,6 +164,26 @@ flutter build apk --release
 
 > **Note:** Update `AppConstants.baseUrl` in `frontend/lib/utils/constants.dart` if pointing to a local backend (e.g., `http://10.0.2.2:8000` for Android Emulator or `http://localhost:8000` for web/desktop).
 
+## Supabase Setup
+
+Database migrations are located in `supabase/migrations/`. See [docs/SUPABASE_SETUP.md](docs/SUPABASE_SETUP.md) for instructions on linking your Supabase project and pushing the schema.
+
+## Running Tests
+
+### Backend
+
+```powershell
+cd backend
+pytest -v
+```
+
+### Frontend
+
+```powershell
+cd frontend
+flutter test
+```
+
 ## Deployment
 
 The backend is configured for **Render** via [backend/render.yaml](backend/render.yaml) and [backend/Procfile](backend/Procfile). See [backend/DEPLOYMENT.md](backend/DEPLOYMENT.md) and [backend/DEPLOYMENT_CHECKLIST.md](backend/DEPLOYMENT_CHECKLIST.md) for step-by-step instructions.
